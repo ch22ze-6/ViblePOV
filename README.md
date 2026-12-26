@@ -27,6 +27,7 @@ ViblePOV/
 | 파일 저장소 | Supabase Storage | 원본 사진 및 결과 카드 저장, 비공개 버킷·접근 권한 관리 |
 | AI | VLM API → 필요 시 FastAPI (Python) 추가 | 사진 분석, POV별 사진 선정, 문구 생성, 유사 사진 분류 |
 | 협업 | GitHub, Figma, Notion | 코드, 디자인, 문서 |
+| 배포 | Vercel | 웹 사이트 공개 |
 
 ## 🔐 인증 흐름
 
