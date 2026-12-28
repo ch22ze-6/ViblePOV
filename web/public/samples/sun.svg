@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1b8"/><stop offset="1" stop-color="#e2b04a"/></linearGradient></defs>
+<rect width="1080" height="1080" fill="url(#g)"/>
+<g><circle cx="540" cy="420" r="140" fill="#fff6"/><g stroke="#fff9" stroke-width="20"><line x1="540" y1="420" x2="840" y2="420"/><line x1="540" y1="420" x2="752" y2="632"/><line x1="540" y1="420" x2="540" y2="720"/><line x1="540" y1="420" x2="328" y2="632"/><line x1="540" y1="420" x2="240" y2="420"/><line x1="540" y1="420" x2="328" y2="208"/><line x1="540" y1="420" x2="540" y2="120"/><line x1="540" y1="420" x2="752" y2="208"/></g><rect x="160" y="700" width="760" height="40" rx="10" fill="#fff"/></g>
+<text x="540" y="960" text-anchor="middle" font-family="sans-serif" font-size="56" font-weight="700" fill="#fff">SAMPLE · sun</text>
+</svg>
