@@ -88,7 +88,7 @@ export default function CardCanvas({
       onMouseDown={(e) => {
         if (e.target === e.target.getStage()) onSelect?.(null);
       }}
-      className="overflow-hidden rounded-lg shadow-sm"
+      
     >
       <Layer>
         <Rect
@@ -149,7 +149,7 @@ function Element({
     onDragEnd: (e: Konva.KonvaEventObject<DragEvent>) => onMoved(e.target),
   };
   const outline = selected ? (
-    <Rect width={w} height={h} stroke="#3B82F6" strokeWidth={6} dash={[18, 10]} listening={false} />
+    <Rect width={w} height={h} stroke="#F26A2E" strokeWidth={5} listening={false} />
   ) : null;
 
   if (el.type === "shape") {
@@ -187,9 +187,9 @@ function PhotoNode({ el, w, h, cw, url }: { el: PhotoElement; w: number; h: numb
         <Rect width={w} height={h} fill="#E5E1DC" cornerRadius={r} />
       )}
       {el.badge && (
-        <Group x={24} y={24}>
-          <Rect width={96} height={64} fill="#FFFFFFDD" cornerRadius={32} />
-          <Text text={el.badge} width={96} height={64} align="center" verticalAlign="middle" fontSize={32} fontStyle="bold" fill="#2F5D69" />
+        <Group x={28} y={28}>
+          <Rect width={64} height={64} fill="#FFFFFF" cornerRadius={32} />
+          <Text text={el.badge} width={64} height={64} align="center" verticalAlign="middle" fontSize={30} fontStyle="bold" fontFamily={FONT.main} fill="#0E3B40" />
         </Group>
       )}
     </>

@@ -1,6 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080">
-<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3c9b5"/><stop offset="1" stop-color="#b77a62"/></linearGradient></defs>
-<rect width="1080" height="1080" fill="url(#g)"/>
-<g><rect x="430" y="380" width="220" height="260" rx="30" fill="#fff"/><path d="M650 450 q90 0 90 70 q0 70 -90 70" fill="none" stroke="#fff" stroke-width="26"/><ellipse cx="520" cy="700" rx="260" ry="90" fill="#0002"/><path d="M300 640 q150 -70 330 0 l0 120 q-180 50 -330 0z" fill="#f0b9a0"/></g>
-<text x="540" y="960" text-anchor="middle" font-family="sans-serif" font-size="56" font-weight="700" fill="#fff">SAMPLE · hand</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080"><defs><linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B98A62"/><stop offset="1" stop-color="#8A5E3C"/></linearGradient><radialGradient id="glow" cx="0.3" cy="0.2" r="0.9"><stop offset="0" stop-color="#FFE9C9"/><stop offset="1" stop-color="#C79469"/></radialGradient></defs><g><rect width="1080" height="1080" fill="url(#glow)"/>
+ <rect y="620" width="1080" height="460" fill="url(#wood)"/>
+ <ellipse cx="560" cy="860" rx="300" ry="50" fill="#4D311E" opacity=".35"/>
+ <path d="M380 420 h330 l-26 400 q-140 40 -278 0z" fill="#FBFAF7"/>
+ <path d="M640 420 h70 l-26 400 q-40 12 -80 16z" fill="#E3DED6"/>
+ <path d="M708 500 q120 0 120 110 q0 110 -132 110" fill="none" stroke="#F3F0EA" stroke-width="42"/>
+ <ellipse cx="545" cy="420" rx="165" ry="40" fill="#EAE5DD"/><ellipse cx="545" cy="424" rx="142" ry="30" fill="#6F4528"/>
+ <path d="M470 418 q40 -24 80 0 q-40 20 -80 0z" fill="#D9B48C"/>
+ <path d="M250 900 q-40 -200 60 -300 q60 -50 130 -20 l60 30 q30 20 0 50 l-70 -10 q-20 90 30 160 q90 40 190 10 q40 -10 50 30 q0 40 -60 60 q-160 50 -320 20z" fill="#EDB494"/>
+ <path d="M330 640 q80 -20 160 20 q20 14 4 34 q-70 -20 -150 -10z" fill="#F4C6A9"/>
+ <path d="M300 760 q120 -10 220 20 q14 16 -6 28 q-110 -24 -210 -12z" fill="#F4C6A9"/>
+ <path d="M240 900 q120 40 300 10 v170 h-340z" fill="#3E5E7E"/></g></svg>

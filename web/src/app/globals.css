@@ -1,19 +1,32 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #1c1917;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+/*
+ * 색: 2027 트렌드 컬러 기반 (값은 화면용 근사치)
+ * - aqua   : Pantone 2027 Color of the Year "Aqua Splash" (14-4812)
+ * - orange : WGSN·Coloro S/S 27 "Energy Orange"
+ * - ink    : Aqua Splash를 깊게 내린 글자색
+ */
+@theme {
+  --color-aqua: #7fcfcb;
+  --color-orange: #f26a2e;
+  --color-ink: #10282c;
+  --color-muted: #5e7376;
+  --color-line: #e2e8e7;
+  --color-mist: #f1f5f4;
   --font-sans: "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
 }
 
+html,
 body {
-  background: var(--background);
-  color: var(--foreground);
+  margin: 0;
+  background: #ffffff;
+  color: var(--color-ink);
   font-family: var(--font-sans);
   word-break: keep-all;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-orange);
+  outline-offset: 2px;
 }
