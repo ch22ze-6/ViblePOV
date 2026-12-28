@@ -12,6 +12,10 @@ ViblePOV/
 └── ai/       FastAPI (필요 시 사용)
 ```
 
+## 🧪 MVP 프로토타입
+
+`web`에서 `npm run dev` 후 http://localhost:3000/flow 에서 유저 플로우와 화면 목록을 볼 수 있다. 자세한 내용은 [docs/MVP.md](docs/MVP.md).
+
 ## 🧱 기술 스택
 
 | 영역 | 스택 | 쓰는 곳 |
