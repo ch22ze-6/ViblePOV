@@ -1,9 +1,9 @@
 import type { CardData, CardElement, PovId, Selection } from "@/lib/card/types";
 
 /**
- * POV별 카드 템플릿 (임시 와이어프레임).
- * 디자인팀(김원균)이 만든 템플릿이 나오면 이 파일의 좌표·색·글꼴만 바꾸면 된다.
- * 템플릿은 "사진 슬롯 + 글 슬롯"의 배치이고, AI는 슬롯에 들어갈 사진과 글만 고른다.
+ * POV별 카드 템플릿 (임시 디자인).
+ * 디자인팀 템플릿이 나오면 이 파일의 좌표·색·글꼴만 바꾸면 된다. 좌표는 카드 대비 비율(0~1).
+ * 템플릿은 "사진 칸 + 글 칸"의 배치이고, AI는 칸에 들어갈 사진과 글만 고른다.
  */
 
 export const CANVAS = { width: 1080, height: 1350 } as const;
@@ -11,106 +11,120 @@ export const CANVAS = { width: 1080, height: 1350 } as const;
 export interface CardCopy {
   title: string;
   body: string;
-  /** 사용자가 입력한 정보로만 만든 줄 (맛집 가격 등) */
-  info: string[];
+  /** 작은 보조 글 (가게 이름, 장소·날짜, 브랜드 등). 사용자 입력으로만 채운다 */
+  label: string;
 }
 
 export interface Template {
   id: string;
   pov: PovId;
-  label: string;
   photoSlots: number;
-  limits: { title: number; body: number };
   build: (picks: Selection["picks"], copy: CardCopy) => CardData;
 }
 
-const photo = (
-  id: string,
-  pick: Selection["picks"][number] | undefined,
-  box: { x: number; y: number; w: number; h: number },
-  extra: { badge?: string; radius?: number } = {},
-): CardElement[] =>
+type Box = { x: number; y: number; w: number; h: number };
+
+const photo = (id: string, pick: Selection["picks"][number] | undefined, box: Box, extra: { badge?: string; radius?: number } = {}): CardElement[] =>
   pick ? [{ id, type: "photo", photoId: pick.photoId, reason: pick.reason, ...box, ...extra }] : [];
 
+const text = (
+  id: string,
+  role: "title" | "body" | "info" | "caption",
+  value: string,
+  box: Box,
+  style: { size: number; color: string; bold?: boolean; max?: number; align?: "left" | "center" | "right" },
+): CardElement[] =>
+  value
+    ? [
+        {
+          id,
+          type: "text",
+          role,
+          text: value,
+          font: "main",
+          color: style.color,
+          fontSize: style.size,
+          weight: style.bold ? "bold" : "normal",
+          align: style.align,
+          maxChars: style.max,
+          ...box,
+        },
+      ]
+    : [];
+
 export const TEMPLATES: Record<PovId, Template> = {
+  /** 일상: 여백이 많고 글이 작다 */
   daily: {
     id: "daily-01",
     pov: "daily",
-    label: "일상 · 여백형",
     photoSlots: 2,
-    limits: { title: 12, body: 40 },
     build: (picks, copy) => ({
       version: 1,
       pov: "daily",
       templateId: "daily-01",
-      canvas: { ...CANVAS, background: "#F7F3EE" },
+      canvas: { ...CANVAS, background: "#F5F3EF" },
       elements: [
-        ...photo("p1", picks[0], { x: 0.1, y: 0.08, w: 0.8, h: 0.52 }, { radius: 0.01 }),
-        ...photo("p2", picks[1], { x: 0.62, y: 0.53, w: 0.26, h: 0.2 }, { radius: 0.01 }),
-        { id: "title", type: "text", role: "title", text: copy.title, font: "main", color: "#2B2622", fontSize: 0.06, weight: "bold", x: 0.1, y: 0.76, w: 0.8, h: 0.07, maxChars: 12 },
-        { id: "body", type: "text", role: "body", text: copy.body, font: "sub", color: "#6B6159", fontSize: 0.032, x: 0.1, y: 0.84, w: 0.8, h: 0.1, maxChars: 40 },
+        ...photo("p1", picks[0], { x: 0.083, y: 0.067, w: 0.834, h: 0.667 }),
+        ...photo("p2", picks[1], { x: 0.694, y: 0.78, w: 0.223, h: 0.178 }),
+        ...text("title", "title", copy.title, { x: 0.083, y: 0.79, w: 0.56, h: 0.06 }, { size: 0.046, color: "#1C1B19", bold: true, max: 12 }),
+        ...text("body", "body", copy.body, { x: 0.083, y: 0.86, w: 0.56, h: 0.1 }, { size: 0.027, color: "#77736C", max: 40 }),
       ],
     }),
   },
+  /** 맛집: 메뉴가 크게, 정보가 잘 보인다 */
   food: {
     id: "food-01",
     pov: "food",
-    label: "맛집 · 정보형",
     photoSlots: 3,
-    limits: { title: 14, body: 30 },
     build: (picks, copy) => ({
       version: 1,
       pov: "food",
       templateId: "food-01",
       canvas: { ...CANVAS, background: "#FFFFFF" },
       elements: [
-        ...photo("p1", picks[0], { x: 0, y: 0, w: 1, h: 0.5 }),
-        ...photo("p2", picks[1], { x: 0.05, y: 0.52, w: 0.44, h: 0.22 }, { radius: 0.015 }),
-        ...photo("p3", picks[2], { x: 0.51, y: 0.52, w: 0.44, h: 0.22 }, { radius: 0.015 }),
-        { id: "box", type: "shape", fill: "#FFF1F3", x: 0.05, y: 0.76, w: 0.9, h: 0.2, radius: 0.02 },
-        { id: "title", type: "text", role: "title", text: copy.title, font: "main", color: "#D0657E", fontSize: 0.055, weight: "bold", x: 0.09, y: 0.785, w: 0.82, h: 0.06, maxChars: 14 },
-        ...(copy.info.length
-          ? [{ id: "info", type: "text" as const, role: "info" as const, text: copy.info.join("\n"), font: "main" as const, color: "#2B2622", fontSize: 0.036, weight: "bold" as const, x: 0.09, y: 0.85, w: 0.82, h: 0.1 }]
-          : [{ id: "body", type: "text" as const, role: "body" as const, text: copy.body, font: "sub" as const, color: "#6B6159", fontSize: 0.032, x: 0.09, y: 0.855, w: 0.82, h: 0.08, maxChars: 30 }]),
+        ...photo("p1", picks[0], { x: 0, y: 0, w: 1, h: 0.6 }),
+        ...photo("p2", picks[1], { x: 0.056, y: 0.626, w: 0.435, h: 0.19 }),
+        ...photo("p3", picks[2], { x: 0.509, y: 0.626, w: 0.435, h: 0.19 }),
+        ...text("label", "caption", copy.label, { x: 0.056, y: 0.845, w: 0.888, h: 0.035 }, { size: 0.026, color: "#F26A2E", bold: true }),
+        ...text("title", "title", copy.title, { x: 0.056, y: 0.885, w: 0.888, h: 0.06 }, { size: 0.05, color: "#141414", bold: true, max: 20 }),
+        ...text("body", "body", copy.body, { x: 0.056, y: 0.945, w: 0.888, h: 0.035 }, { size: 0.026, color: "#8A8A8A", max: 30 }),
       ],
     }),
   },
+  /** 여행: 사진을 크게, 순서 표시 */
   travel: {
     id: "travel-01",
     pov: "travel",
-    label: "여행 · 순서형",
     photoSlots: 3,
-    limits: { title: 14, body: 30 },
     build: (picks, copy) => ({
       version: 1,
       pov: "travel",
       templateId: "travel-01",
-      canvas: { ...CANVAS, background: "#EEF4F5" },
+      canvas: { ...CANVAS, background: "#0E3B40" },
       elements: [
-        { id: "title", type: "text", role: "title", text: copy.title, font: "main", color: "#2F5D69", fontSize: 0.06, weight: "bold", x: 0.06, y: 0.04, w: 0.88, h: 0.07, maxChars: 14 },
-        { id: "info", type: "text", role: "info", text: copy.info.join("  ·  ") || copy.body, font: "sub", color: "#4F7F8C", fontSize: 0.03, x: 0.06, y: 0.11, w: 0.88, h: 0.04 },
-        ...photo("p1", picks[0], { x: 0.06, y: 0.17, w: 0.88, h: 0.4 }, { badge: "01", radius: 0.01 }),
-        ...photo("p2", picks[1], { x: 0.06, y: 0.59, w: 0.43, h: 0.36 }, { badge: "02", radius: 0.01 }),
-        ...photo("p3", picks[2], { x: 0.51, y: 0.59, w: 0.43, h: 0.36 }, { badge: "03", radius: 0.01 }),
+        ...photo("p1", picks[0], { x: 0.056, y: 0.044, w: 0.888, h: 0.5 }, { badge: "1" }),
+        ...photo("p2", picks[1], { x: 0.056, y: 0.558, w: 0.437, h: 0.25 }, { badge: "2" }),
+        ...photo("p3", picks[2], { x: 0.507, y: 0.558, w: 0.437, h: 0.25 }, { badge: "3" }),
+        ...text("title", "title", copy.title, { x: 0.056, y: 0.845, w: 0.888, h: 0.06 }, { size: 0.048, color: "#FFFFFF", bold: true, max: 16 }),
+        ...text("label", "info", copy.label || copy.body, { x: 0.056, y: 0.915, w: 0.888, h: 0.04 }, { size: 0.026, color: "#8FD8D2" }),
       ],
     }),
   },
+  /** 패션: 인물 중심, 작은 글 */
   fashion: {
     id: "fashion-01",
     pov: "fashion",
-    label: "패션 · 인물형",
     photoSlots: 2,
-    limits: { title: 16, body: 36 },
     build: (picks, copy) => ({
       version: 1,
       pov: "fashion",
       templateId: "fashion-01",
-      canvas: { ...CANVAS, background: "#1E1A2B" },
+      canvas: { ...CANVAS, background: "#0E0E0E" },
       elements: [
-        ...photo("p1", picks[0], { x: 0, y: 0, w: 1, h: 0.82 }),
-        ...photo("p2", picks[1], { x: 0.72, y: 0.6, w: 0.22, h: 0.18 }, { radius: 0.01 }),
-        { id: "title", type: "text", role: "title", text: copy.title, font: "main", color: "#FFFFFF", fontSize: 0.04, weight: "bold", x: 0.06, y: 0.85, w: 0.88, h: 0.05, maxChars: 16 },
-        { id: "body", type: "text", role: "caption", text: copy.info.length ? copy.info.join(" · ") : copy.body, font: "sub", color: "#C9C3DD", fontSize: 0.026, x: 0.06, y: 0.91, w: 0.88, h: 0.05, maxChars: 36 },
+        ...photo("p1", picks[0], { x: 0, y: 0, w: 1, h: 0.86 }),
+        ...photo("p2", picks[1], { x: 0.75, y: 0.6, w: 0.194, h: 0.2 }),
+        ...text("title", "title", copy.title, { x: 0.056, y: 0.885, w: 0.6, h: 0.04 }, { size: 0.034, color: "#FFFFFF", bold: true, max: 18 }),
+        ...text("label", "caption", copy.label || copy.body, { x: 0.056, y: 0.93, w: 0.888, h: 0.035 }, { size: 0.025, color: "#A3A3A3", max: 36 }),
       ],
     }),
   },

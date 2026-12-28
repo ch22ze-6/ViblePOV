@@ -34,7 +34,7 @@ export const POVS: PovDef[] = [
     design: "여백이 많음",
     inputs: [],
     phase: 1,
-    accent: "#C98F5A",
+    accent: "#7FCFCB",
   },
   {
     id: "food",
@@ -50,7 +50,7 @@ export const POVS: PovDef[] = [
       { key: "price", label: "가격", placeholder: "예) 6,500원" },
     ],
     phase: 1,
-    accent: "#D0657E",
+    accent: "#F26A2E",
   },
   {
     id: "travel",
@@ -65,7 +65,7 @@ export const POVS: PovDef[] = [
       { key: "date", label: "날짜", placeholder: "예) 2027.03.14" },
     ],
     phase: 2,
-    accent: "#4F7F8C",
+    accent: "#3A5BD9",
   },
   {
     id: "fashion",
@@ -76,11 +76,11 @@ export const POVS: PovDef[] = [
     copy: "스타일 설명",
     design: "인물 중심, 작은 글",
     inputs: [
-      { key: "brand", label: "브랜드", placeholder: "예) 무신사 스탠다드" },
+      { key: "brand", label: "브랜드", placeholder: "예) 브랜드 이름" },
       { key: "product", label: "제품명", placeholder: "예) 오버핏 트렌치코트" },
     ],
     phase: 2,
-    accent: "#6A5A9C",
+    accent: "#E889B0",
   },
 ];
 

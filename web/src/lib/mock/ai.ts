@@ -73,31 +73,24 @@ export function select(photos: Photo[], pov: PovId): Selection {
 
 /** 5. POV 말투로 제목·글 작성. 가게 이름·가격 등은 사용자 입력만 사용 */
 export function writeCopy(pov: PovId, inputs: PovInputs): CardCopy {
+  const join = (...v: (string | undefined)[]) => v.filter(Boolean).join(" · ");
   switch (pov) {
     case "daily":
-      return { title: "느린 오후", body: "햇살이 머무는 자리에서\n천천히 마신 한 잔", info: [] };
-    case "food": {
-      const info: string[] = [];
-      const menuLine = [inputs.menu, inputs.price].filter(Boolean).join("  ");
-      if (menuLine) info.push(menuLine);
+      return { title: "느린 오후", body: "햇살이 머무는 자리에서\n천천히 마신 한 잔", label: "" };
+    case "food":
       return {
-        title: inputs.store || "오늘의 카페",
-        body: "라떼와 디저트가 맛있는 곳",
-        info,
+        title: [inputs.menu, inputs.price].filter(Boolean).join("  ") || "오늘 다녀온 카페",
+        body: "창가 자리가 예쁜 곳",
+        label: inputs.store ?? "",
       };
-    }
     case "travel":
       return {
-        title: inputs.place ? `${inputs.place} 산책` : "작은 여행의 기록",
-        body: "걷다가 발견한 장소들",
-        info: [inputs.place, inputs.date].filter(Boolean) as string[],
+        title: inputs.place ? `${inputs.place}에서 보낸 하루` : "걷다가 만난 장면들",
+        body: "천천히 걸으며 남긴 기록",
+        label: join(inputs.place, inputs.date),
       };
     case "fashion":
-      return {
-        title: "OOTD · 오후의 무드",
-        body: "편안한 실루엣에 포인트 소품 하나",
-        info: [inputs.brand, inputs.product].filter(Boolean) as string[],
-      };
+      return { title: "오늘의 착장", body: "편안한 실루엣에 작은 포인트", label: join(inputs.brand, inputs.product) };
   }
 }
 
