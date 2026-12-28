@@ -20,7 +20,7 @@ type Sheet = null | "consent" | "info" | "reasons" | "text" | "photo" | "color" 
 const SWATCHES = ["#1C1B19", "#FFFFFF", "#0E3B40", "#F26A2E", "#7FCFCB", "#E889B0"];
 const BG_SWATCHES = ["#F5F3EF", "#FFFFFF", "#E3F4F2", "#FDEBE3", "#0E3B40", "#0E0E0E"];
 const SAMPLE_INPUTS: Partial<Record<PovId, PovInputs>> = {
-  food: { store: "오후의 창가", menu: "시그니처 라떼", price: "6,500원" },
+  food: { store: "오후의 창가", menu: "수플레 팬케이크", price: "13,000원" },
 };
 
 const MAKING_STEPS = [
@@ -548,7 +548,7 @@ function Home({
 
       <button onClick={onSample} className="mt-3 flex h-14 items-center justify-between rounded-2xl bg-surface px-5 text-left">
         <span>
-          <span className="block text-[15px] font-semibold">샘플 카페 사진 8장으로 해보기</span>
+          <span className="block text-[15px] font-semibold">샘플 사진 8장으로 해보기</span>
         </span>
         <IconArrow />
       </button>
@@ -561,7 +561,7 @@ function Home({
         {POVS.map((p, i) => (
           <div key={p.id} className="relative h-44 w-32 shrink-0 overflow-hidden rounded-3xl">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={SAMPLE_PHOTOS[[0, 3, 5, 6][i]].url} alt="" className="absolute inset-0 h-full w-full object-cover" />
+            <img src={SAMPLE_PHOTOS[[7, 2, 0, 5][i]].url} alt="" className="absolute inset-0 h-full w-full object-cover" />
             <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
             <div className="absolute inset-x-3 bottom-3">
               <p className="text-[17px] font-bold">{p.name}</p>

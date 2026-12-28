@@ -4,103 +4,107 @@ import type { Photo } from "@/lib/card/types";
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 /**
- * 시연·디자인 확인용 샘플 사진 8장 (같은 카페 사진 묶음).
- * analysis 는 VLM 분석 결과를 흉내 낸 목업이다.
- * 기획서의 1단계 통과 기준 "사진 8장으로 일상 카드와 맛집 카드가 서로 다르게 나온다"를 보여주기 위함.
+ * 시연·디자인 확인용 샘플 사진 8장.
+ * analysis 는 VLM 분석 결과를 흉내 낸 목업이다 (scores: POV별 적합도, 높을수록 먼저 고름).
  */
 export const SAMPLE_PHOTOS: Photo[] = [
   {
     id: "photo-1",
-    url: `${BASE}/samples/window.svg`,
-    name: "창가 자리",
+    url: `${BASE}/samples/millefeuille.jpg`,
+    name: "밀푀유와 함께",
     analysis: {
-      scene: "햇빛이 드는 창가 자리",
-      scores: { daily: 3, travel: 2, food: 0, fashion: 0 },
+      scene: "클래식한 카페에서 밀푀유를 먹는 인물",
+      scores: { daily: 2, food: 2.6, travel: 2, fashion: 2.5 },
       reasons: {
-        daily: "햇살이 드는 창가가 일상 분위기에 맞아요",
-        travel: "머문 장소의 분위기가 잘 드러나요",
+        daily: "분위기 있는 공간에서의 순간이 잘 담겼어요",
+        food: "층층이 쌓인 밀푀유가 한눈에 보여요",
+        travel: "특별한 공간에 다녀온 순간이에요",
+        fashion: "진주 목걸이와 퍼 코트가 돋보여요",
       },
     },
   },
   {
     id: "photo-2",
-    url: `${BASE}/samples/hand.svg`,
-    name: "컵을 든 손",
+    url: `${BASE}/samples/table.jpg`,
+    name: "친구들과 한 상",
     analysis: {
-      scene: "컵을 감싼 손",
-      scores: { daily: 3, fashion: 1, food: 1 },
+      scene: "여러 메뉴를 나눠 먹는 식탁",
+      scores: { daily: 2.5, food: 2.8, travel: 1.8 },
       reasons: {
-        daily: "손이 나와서 내 하루라는 느낌이 살아요",
-        fashion: "손과 소품의 디테일이 보여요",
+        daily: "함께 먹는 손들이 보여 하루의 온기가 느껴져요",
+        food: "여러 메뉴가 한 상에 보여 가게 소개에 좋아요",
+        travel: "그곳에서 먹은 한 끼를 기록했어요",
       },
     },
   },
   {
     id: "photo-3",
-    url: `${BASE}/samples/sun.svg`,
-    name: "테이블 위 햇살",
+    url: `${BASE}/samples/pancake.jpg`,
+    name: "수플레 팬케이크",
     analysis: {
-      scene: "테이블에 비친 햇살",
-      scores: { daily: 2, travel: 1 },
-      reasons: { daily: "따뜻한 빛이 여백 많은 카드와 잘 어울려요" },
+      scene: "딸기를 곁들인 수플레 팬케이크",
+      scores: { food: 3, daily: 1.5, travel: 1.2 },
+      reasons: {
+        food: "메뉴가 선명하게 보여 소개에 가장 좋아요",
+        daily: "햇살 받은 접시가 따뜻한 분위기를 줘요",
+        travel: "햇살 좋은 곳에서 만난 디저트예요",
+      },
     },
   },
   {
     id: "photo-4",
-    url: `${BASE}/samples/latte.svg`,
-    name: "시그니처 라떼",
+    url: `${BASE}/samples/selfie.jpg`,
+    name: "셀카",
     analysis: {
-      scene: "라떼 아트가 있는 커피",
-      scores: { food: 3, daily: 1 },
-      dupGroup: "latte",
-      reasons: { food: "메뉴가 선명하게 보여 소개에 가장 좋아요" },
+      scene: "가까이 찍은 셀카",
+      scores: { daily: 1, fashion: 1 },
+      blurry: true,
     },
   },
   {
     id: "photo-5",
-    url: `${BASE}/samples/cake.svg`,
-    name: "딸기 케이크",
+    url: `${BASE}/samples/cafe-plush.jpg`,
+    name: "인형과 디저트",
     analysis: {
-      scene: "딸기 케이크 한 조각",
-      scores: { food: 3, daily: 1 },
-      reasons: { food: "디저트 메뉴를 함께 보여줄 수 있어요" },
+      scene: "인형과 케이크, 라떼가 놓인 테이블",
+      scores: { daily: 2.8, food: 2 },
+      reasons: {
+        daily: "인형과 디저트가 함께 있어 귀여운 하루가 느껴져요",
+        food: "케이크 두 종류와 라떼를 한 번에 보여줘요",
+      },
     },
   },
   {
     id: "photo-6",
-    url: `${BASE}/samples/store.svg`,
-    name: "매장 외관",
+    url: `${BASE}/samples/outfit.jpg`,
+    name: "오늘의 착장",
     analysis: {
-      scene: "카페 매장 외관",
-      scores: { food: 2, travel: 3 },
-      reasons: {
-        food: "매장을 찾아갈 때 도움이 되는 외관이에요",
-        travel: "어디에 왔는지 한눈에 알 수 있어요",
-      },
+      scene: "전신 착장 사진",
+      scores: { fashion: 3, daily: 0.8 },
+      reasons: { fashion: "레더 재킷부터 부츠까지 전신이 다 나와요" },
     },
   },
   {
     id: "photo-7",
-    url: `${BASE}/samples/outfit.svg`,
-    name: "오늘의 착장",
+    url: `${BASE}/samples/malatang.jpg`,
+    name: "마라탕",
     analysis: {
-      scene: "전신 착장 사진",
-      scores: { fashion: 3, daily: 1, travel: 1 },
-      reasons: {
-        fashion: "전신이 다 나와 스타일을 보여주기 좋아요",
-        travel: "여행 중의 나를 기록한 사진이에요",
-      },
+      scene: "위에서 찍은 마라탕",
+      scores: { food: 2.4, travel: 1 },
+      reasons: { food: "재료가 잘 보이게 위에서 찍었어요" },
     },
   },
   {
     id: "photo-8",
-    url: `${BASE}/samples/latte2.svg`,
-    name: "라떼 (흔들림)",
+    url: `${BASE}/samples/tart.jpg`,
+    name: "라즈베리 타르트",
     analysis: {
-      scene: "흔들린 라떼 사진",
-      scores: { food: 2 },
-      blurry: true,
-      dupGroup: "latte",
+      scene: "손에 든 라즈베리 타르트",
+      scores: { daily: 3, food: 2 },
+      reasons: {
+        daily: "손에 든 디저트가 오늘의 작은 행복을 보여줘요",
+        food: "라즈베리 타르트가 예쁘게 담겼어요",
+      },
     },
   },
 ];

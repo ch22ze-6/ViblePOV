@@ -32,7 +32,7 @@ AI·업로드·저장은 아직 목업이다.
 ## 디자인팀이 바꿀 곳
 
 - 카드 템플릿: `web/src/lib/card/templates.ts` (좌표·크기는 카드 대비 비율 0~1)
-- 샘플 사진: `web/public/samples/*.svg` (임시 일러스트, 실제 사진으로 교체 권장)
+- 샘플 사진: `web/public/samples/*.jpg` (분석값은 `web/src/lib/mock/samples.ts`)
 - POV 이름·설명·입력 칸: `web/src/lib/pov.ts`
 
 ## 목업인 부분
