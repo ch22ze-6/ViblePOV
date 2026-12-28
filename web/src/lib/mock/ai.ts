@@ -76,11 +76,11 @@ export function writeCopy(pov: PovId, inputs: PovInputs): CardCopy {
   const join = (...v: (string | undefined)[]) => v.filter(Boolean).join(" · ");
   switch (pov) {
     case "daily":
-      return { title: "느린 오후", body: "햇살이 머무는 자리에서\n천천히 마신 한 잔", label: "" };
+      return { title: "달콤한 오후", body: "좋아하는 것들로\n천천히 채운 하루", label: "" };
     case "food":
       return {
         title: [inputs.menu, inputs.price].filter(Boolean).join("  ") || "오늘 다녀온 카페",
-        body: "창가 자리가 예쁜 곳",
+        body: "디저트가 맛있는 곳",
         label: inputs.store ?? "",
       };
     case "travel":
