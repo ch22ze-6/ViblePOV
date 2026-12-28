@@ -1,5 +1,5 @@
-import StudioClient from "@/components/studio/StudioClient";
+import AppClient from "@/components/app/AppClient";
 
 export default function Home() {
-  return <StudioClient />;
+  return <AppClient />;
 }
