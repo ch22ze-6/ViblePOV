@@ -10,16 +10,15 @@ const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 export const SAMPLE_PHOTOS: Photo[] = [
   {
     id: "photo-1",
-    url: `${BASE}/samples/millefeuille.jpg`,
-    name: "밀푀유와 함께",
+    url: `${BASE}/samples/street.jpg`,
+    name: "횡단보도 위 착장",
     analysis: {
-      scene: "클래식한 카페에서 밀푀유를 먹는 인물",
-      scores: { daily: 2, food: 2.6, travel: 2, fashion: 2.5 },
+      scene: "횡단보도에서 찍은 전신 착장",
+      scores: { fashion: 3, travel: 2.4, daily: 1.5 },
       reasons: {
-        daily: "분위기 있는 공간에서의 순간이 잘 담겼어요",
-        food: "층층이 쌓인 밀푀유가 한눈에 보여요",
-        travel: "특별한 공간에 다녀온 순간이에요",
-        fashion: "진주 목걸이와 퍼 코트가 돋보여요",
+        fashion: "베스트와 와이드 데님까지 전신 실루엣이 잘 보여요",
+        travel: "어디를 걷고 있었는지 거리 풍경이 함께 담겼어요",
+        daily: "가을 거리의 분위기가 느껴져요",
       },
     },
   },
@@ -53,12 +52,12 @@ export const SAMPLE_PHOTOS: Photo[] = [
   },
   {
     id: "photo-4",
-    url: `${BASE}/samples/selfie.jpg`,
-    name: "셀카",
+    url: `${BASE}/samples/scarf.jpg`,
+    name: "체크 머플러",
     analysis: {
-      scene: "가까이 찍은 셀카",
-      scores: { daily: 1, fashion: 1 },
-      blurry: true,
+      scene: "레더 재킷과 체크 머플러",
+      scores: { fashion: 2.6, daily: 1 },
+      reasons: { fashion: "체크 머플러와 레더 재킷의 소재감이 살아 있어요" },
     },
   },
   {
@@ -80,7 +79,7 @@ export const SAMPLE_PHOTOS: Photo[] = [
     name: "오늘의 착장",
     analysis: {
       scene: "전신 착장 사진",
-      scores: { fashion: 3, daily: 0.8 },
+      scores: { fashion: 2.4, daily: 0.8 },
       reasons: { fashion: "레더 재킷부터 부츠까지 전신이 다 나와요" },
     },
   },
