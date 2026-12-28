@@ -1,5 +1,8 @@
 import type { Photo } from "@/lib/card/types";
 
+/** GitHub Pages(/ViblePOV) 등 하위 경로 배포 대응 */
+const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 /**
  * 시연·디자인 확인용 샘플 사진 8장 (같은 카페 사진 묶음).
  * analysis 는 VLM 분석 결과를 흉내 낸 목업이다.
@@ -8,7 +11,7 @@ import type { Photo } from "@/lib/card/types";
 export const SAMPLE_PHOTOS: Photo[] = [
   {
     id: "photo-1",
-    url: "/samples/window.svg",
+    url: `${BASE}/samples/window.svg`,
     name: "창가 자리",
     analysis: {
       scene: "햇빛이 드는 창가 자리",
@@ -21,7 +24,7 @@ export const SAMPLE_PHOTOS: Photo[] = [
   },
   {
     id: "photo-2",
-    url: "/samples/hand.svg",
+    url: `${BASE}/samples/hand.svg`,
     name: "컵을 든 손",
     analysis: {
       scene: "컵을 감싼 손",
@@ -34,7 +37,7 @@ export const SAMPLE_PHOTOS: Photo[] = [
   },
   {
     id: "photo-3",
-    url: "/samples/sun.svg",
+    url: `${BASE}/samples/sun.svg`,
     name: "테이블 위 햇살",
     analysis: {
       scene: "테이블에 비친 햇살",
@@ -44,7 +47,7 @@ export const SAMPLE_PHOTOS: Photo[] = [
   },
   {
     id: "photo-4",
-    url: "/samples/latte.svg",
+    url: `${BASE}/samples/latte.svg`,
     name: "시그니처 라떼",
     analysis: {
       scene: "라떼 아트가 있는 커피",
@@ -55,7 +58,7 @@ export const SAMPLE_PHOTOS: Photo[] = [
   },
   {
     id: "photo-5",
-    url: "/samples/cake.svg",
+    url: `${BASE}/samples/cake.svg`,
     name: "딸기 케이크",
     analysis: {
       scene: "딸기 케이크 한 조각",
@@ -65,7 +68,7 @@ export const SAMPLE_PHOTOS: Photo[] = [
   },
   {
     id: "photo-6",
-    url: "/samples/store.svg",
+    url: `${BASE}/samples/store.svg`,
     name: "매장 외관",
     analysis: {
       scene: "카페 매장 외관",
@@ -78,7 +81,7 @@ export const SAMPLE_PHOTOS: Photo[] = [
   },
   {
     id: "photo-7",
-    url: "/samples/outfit.svg",
+    url: `${BASE}/samples/outfit.svg`,
     name: "오늘의 착장",
     analysis: {
       scene: "전신 착장 사진",
@@ -91,7 +94,7 @@ export const SAMPLE_PHOTOS: Photo[] = [
   },
   {
     id: "photo-8",
-    url: "/samples/latte2.svg",
+    url: `${BASE}/samples/latte2.svg`,
     name: "라떼 (흔들림)",
     analysis: {
       scene: "흔들린 라떼 사진",
