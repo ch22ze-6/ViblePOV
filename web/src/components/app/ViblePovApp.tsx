@@ -561,7 +561,7 @@ function Home({
         {POVS.map((p, i) => (
           <div key={p.id} className="relative h-44 w-32 shrink-0 overflow-hidden rounded-3xl">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={SAMPLE_PHOTOS[[7, 2, 0, 5][i]].url} alt="" className="absolute inset-0 h-full w-full object-cover" />
+            <img src={SAMPLE_PHOTOS[[7, 2, 0, 3][i]].url} alt="" className="absolute inset-0 h-full w-full object-cover" />
             <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
             <div className="absolute inset-x-3 bottom-3">
               <p className="text-[17px] font-bold">{p.name}</p>
